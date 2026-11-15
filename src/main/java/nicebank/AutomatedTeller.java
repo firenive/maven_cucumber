@@ -10,8 +10,8 @@ public class AutomatedTeller implements Teller {
     }
 
     public void withdrawFrom(Account account, BigDecimal dollars) {
-        account.debit(dollars);
         cashSlot.dispense(dollars);
+        account.debit(dollars);
 
     }
 }

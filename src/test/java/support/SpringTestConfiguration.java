@@ -17,18 +17,17 @@ public class SpringTestConfiguration {
 
     @Bean
     @ScenarioScope(proxyMode = ScopedProxyMode.NO)
+    public TestCashSlot cashSlot() {
+        return new TestCashSlot();
+    }
+
+    @Bean
+    @ScenarioScope(proxyMode = ScopedProxyMode.NO)
     public TestAccount testAccount(TestDatabase database) {
         return new TestAccount(database);
     }
 
-    @Bean
-    @ScenarioScope(proxyMode = ScopedProxyMode.NO)
-    public CashSlot cashSlot() {
-        return new CashSlot();
-    }
-
-    @Bean
-    @ScenarioScope(proxyMode = ScopedProxyMode.NO)
+    @Bean(destroyMethod = "quit")
     public MyWebDriver myWebDriver() {
         return new MyWebDriver();
     }
