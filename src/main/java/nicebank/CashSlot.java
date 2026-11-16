@@ -27,4 +27,7 @@ public class CashSlot {
             throw new RuntimeException("Insufficient ATM funds");
         }
     }
+    public boolean canDispense(BigDecimal requested) {
+        return available.compareTo(requested) >= 0;
+    }
 }

@@ -32,6 +32,11 @@ public class TellerSteps {
         );
     }
 
+    @When("I type ${bigdecimal}")
+    public void iType$(BigDecimal amount) {
+        teller.type(amount);
+    }
+
     @When("I withdraw ${bigdecimal}")
     public void iWithdraw$(BigDecimal amount) {
         teller.withdrawFrom(account.getAccount(), amount);
