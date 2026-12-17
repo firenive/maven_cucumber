@@ -1,14 +1,14 @@
 package hooks;
 
-import io.cucumber.java.After;
+
 import io.cucumber.java.Before;
-import nicebank.Account;
+import support.AtmInterfaceFactory;
 import nicebank.TransactionQueue;
-import org.javalite.activejdbc.Base;
 
 public class ResetHooks {
     @Before(order = 1)
     public void reset() {
+        AtmInterfaceFactory.reset();
         TransactionQueue.clear();
     }
 //    @After

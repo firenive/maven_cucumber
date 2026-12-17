@@ -34,7 +34,7 @@ public class SpringTestConfiguration {
 
     @Bean
     @ScenarioScope(proxyMode = ScopedProxyMode.NO)
-    public AtmUserInterface atmUserInterface(MyWebDriver webDriver) {
-        return new AtmUserInterface(webDriver);
+    public AtmInterface atmInterface(MyWebDriver webDriver, CashSlot cashSlot) {
+        return AtmInterfaceFactory.createAtmInterface(webDriver, cashSlot);
     }
 }

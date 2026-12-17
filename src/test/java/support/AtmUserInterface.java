@@ -2,7 +2,6 @@ package support;
 
 import hooks.ServerHooks;
 import nicebank.Account;
-import nicebank.Teller;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -14,7 +13,7 @@ import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
 
-public class AtmUserInterface implements Teller {
+public class AtmUserInterface implements AtmInterface {
     private final WebDriver webDriver;
     public AtmUserInterface(MyWebDriver myWebDriver) {
         this.webDriver = myWebDriver.getDriver();
@@ -27,6 +26,8 @@ public class AtmUserInterface implements Teller {
         webDriver.findElement(By.id("amount")).sendKeys(dollars.toPlainString());
         webDriver.findElement(By.id("withdraw")).click();
     }
+
+    @Override
     public boolean isDisplaying(String message) {
         By locator = By.xpath("//*[contains(text(),'" + message + "')]");
         WebDriverWait wait = new WebDriverWait(webDriver,
@@ -36,13 +37,12 @@ public class AtmUserInterface implements Teller {
                 webDriver.findElements(locator);
         return (!list.isEmpty());
     }
-
+    @Override
     public void type (BigDecimal amount) {
         webDriver.get("http://localhost:" + ServerHooks.PORT);
         WebElement input = webDriver.findElement(By.id("amount"));
         String amountString = amount.toPlainString();
         input.sendKeys(amountString);
-        ask("Ready to continue");
     }
 
     public void ask(String question) {

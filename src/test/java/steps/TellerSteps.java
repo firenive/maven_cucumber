@@ -1,22 +1,25 @@
-package steps.part2;
+package steps;
 
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import nicebank.Teller;
 import org.junit.jupiter.api.Assertions;
-import support.AtmUserInterface;
+import support.AtmInterface;
 import support.TestAccount;
+import org.springframework.beans.factory.ObjectProvider;
 
 import java.math.BigDecimal;
 
 public class TellerSteps {
-    private final AtmUserInterface teller;
-    TestAccount account;
+    private final ObjectProvider<AtmInterface> tellerProvider;
+    private final TestAccount account;
 
-    public TellerSteps(AtmUserInterface teller, TestAccount account) {
-       this.teller = teller;
+    public TellerSteps(ObjectProvider<AtmInterface> tellerProvider, TestAccount account) {
+       this.tellerProvider = tellerProvider;
        this.account = account;
+    }
+
+    private AtmInterface teller() {
+        return tellerProvider.getObject();
     }
 
     @When("I request some of my money")
@@ -27,24 +30,24 @@ public class TellerSteps {
     @Then("I should see an ask-for-less-money message")
     public void iShouldSeeAnAskForLessMoneyMessage() {
         Assertions.assertTrue(
-                teller.isDisplaying("Insufficient ATM funds"),
+                teller().isDisplaying("Insufficient ATM funds"),
                 "Expected insufficient ATM funds message not displayed"
         );
     }
 
     @When("I type ${bigdecimal}")
     public void iType$(BigDecimal amount) {
-        teller.type(amount);
+        teller().type(amount);
     }
 
     @When("I withdraw ${bigdecimal}")
     public void iWithdraw$(BigDecimal amount) {
-        teller.withdrawFrom(account.getAccount(), amount);
+        teller().withdrawFrom(account.getAccount(), amount);
     }
 
     @Then("I should see an out-of-order message")
     public void iShouldSeeAnOutOfOrderMessage() {
-        Assertions.assertTrue(teller.isDisplaying("Out of order"), "Expected error message not displayed");
+        Assertions.assertTrue(teller().isDisplaying("Out of order"), "Expected error message not displayed");
     }
 
 }

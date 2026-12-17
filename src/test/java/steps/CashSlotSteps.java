@@ -1,4 +1,4 @@
-package steps.part2;
+package steps;
 
 import io.cucumber.java.en.But;
 import io.cucumber.java.en.Given;
