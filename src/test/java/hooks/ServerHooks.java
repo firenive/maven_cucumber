@@ -16,14 +16,14 @@ public class ServerHooks {
         this.account = account;
         this.cashSlot = cashSlot;
     }
-    @Before(order = 10)
+    @Before(value = "@withdrawal", order = 10)
     public void startServer() throws Exception {
         server = new AtmServer(PORT, cashSlot, account.getAccount());
         server.start();
         System.out.println("Server started");
     }
 
-    @After
+    @After("@withdrawal")
     public void stopServer() throws Exception {
         server.stop();
     }

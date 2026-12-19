@@ -14,7 +14,7 @@ public class WebDriverHooks {
     public WebDriverHooks(MyWebDriver myWebDriver) {
         this.myWebDriver = myWebDriver;
     }
-    @After
+    @After("@withdrawal and not @bypass_teller_ui")
     public void finish(Scenario scenario) {
         WebDriver webDriver = myWebDriver.getDriver();
         try {
@@ -24,7 +24,9 @@ public class WebDriverHooks {
             System.err.println(e.getMessage());
         }
     }
-    @Before(order = 20)
+    @Before(
+            value = "@withdrawal and not @bypass_teller_ui",
+            order = 20)
     public void clearCookies() {
         WebDriver driver = myWebDriver.getDriver();
         driver.get("http://localhost:" + ServerHooks.PORT);

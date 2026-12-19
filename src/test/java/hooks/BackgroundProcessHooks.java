@@ -7,7 +7,7 @@ import nicebank.TransactionProcessor;
 public class BackgroundProcessHooks {
     private Thread transactionProcessorThread;
 
-    @Before
+    @Before("@withdrawal")
     public void startBackgroundThread(){
         transactionProcessorThread = new Thread() {
             public void run() {
@@ -17,7 +17,7 @@ public class BackgroundProcessHooks {
         };
         transactionProcessorThread.start();
     }
-    @After
+    @After("@withdrawal")
     public void stopBackgroundThread() {
         transactionProcessorThread.interrupt();
     }
